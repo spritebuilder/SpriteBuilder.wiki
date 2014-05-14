@@ -74,7 +74,7 @@ Will be created as output folder for publishing depending on the project setting
 
 ## Coding notes
 
-* The CCBPublisher class needs the projectSettings and a warnings instance to work properly
+* The CCBPublisher[.h](https://github.com/spritebuilder/SpriteBuilder/blob/develop/SpriteBuilder/ccBuilder/CCBPublisher.h)/[.m](https://github.com/spritebuilder/SpriteBuilder/blob/develop/SpriteBuilder/ccBuilder/CCBPublisher.m) class needs the projectSettings and a warnings instance to work properly
 * `CCBPublisher` will create `NSOperation` subclasses during traversal and add them on a suspended `NSOperationQueue` which is started as soon as traversal is done 
 * The queue is used to cancel a long running publishing process
 * Be careful when adding new rules to the CCBPublisher class, operations are run later on the queue, so if there are dependencies queue those as well with a block or separate instance of NSOperation 
