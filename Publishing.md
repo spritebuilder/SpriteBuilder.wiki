@@ -63,15 +63,12 @@ Scaling from is used as an starting point to determine how the final resolution 
 There are five different types of resources- folders for input and output of the publishing process.
 
 __auto__
-
-    Is automatically created for new images and will use the different scaling settings set for every images
-    Used only as input source for publishing
+Is automatically created for new images and will use the different scaling settings set for every images 
+Used only as input source for publishing
 
 __phone, phonehd, tablethd, tablet__
-
-    If present as input source, it will just be copied for that particular resolution. Override images are put in these.
-    
-    Will be created as output folder for publishing depending on the project settings
+If present as input source, it will just be copied for that particular resolution. Override images are put in these.
+Will be created as output folder for publishing depending on the project settings
 
 ---
 
