@@ -56,7 +56,7 @@ __Regular files__
 
 ## Scaling and resources-\<RESOLUTION> folders
 
-Please refer to the Documentation chapter _3. Managing Resources and Sounds_ for how scaling and overriding of auto scaling works. 
+Please refer to the Documentation chapter [3. Managing Resources and Sounds](Documentation/3.%20Managing%20Resources%20and%20Sounds.md) for how scaling and overriding of auto scaling works. 
 
 Scaling from is used as an starting point to determine how the final resolution for an image is determined. For example a Scale from 2x to 2x for tablethd won't change the resolution whereas a 2x to 4x will double it.
 
