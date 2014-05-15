@@ -10,7 +10,7 @@ This is a general overview about the internals of the publishing process and som
 * Publishing a project is mainly traversing the project tree's resources which is done in the `CCBPublisher`class, The resource type chapter will highlight how the different files and directories are process
 * The last step is to generate some misc files
 	* Create `fileLookup.plist`, to find files for example which are a png file in the project but are exported as jpg
-	* A spriteFrameFileList.plist
+	* A `spriteFrameFileList.plist` containing all plist files of smart sprite sheets
 	* `configCocos2d.plist` keeping track of screen orientation, mode and scale. Will be read and used to set values upon startup of the project
 	
 ### Resource types
