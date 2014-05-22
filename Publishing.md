@@ -30,6 +30,7 @@ __Smart Sprite Sheets__
 * Are special folders containing sprites and resources-\<RESOLUTION> folders(file system), see Scaling and resources-<RESOLUTION> folders topic below
 * Cannot contain nested folders, publishing won't work
 * All files within this folder will be converted to one sprite sheet (image and plist) per resolution
+* The images of the SSS are scaled and copied first to a temp folder, normally in `~/Library/com.cocosbuilder.CocosBuilder/spritesheet/<RESOLUTION>`
 
 __Bitmap fonts__
 
