@@ -1,6 +1,6 @@
 Sprite Builder is shipped with binaries and dylibs(cocos2d plugins and 3rd party). [As of Mavericks, those have to be signed as well](http://furbo.org/2013/10/17/code-signing-and-mavericks/)
 
-The provided script `scripts/CodeSign.sh` will sign and archive the built app in the `build/` folder. If you want to sign the app with your identity you will have adjust some environment variables in that script.
+The provided script [`scripts/CodeSign.sh`](https://github.com/spritebuilder/SpriteBuilder/blob/develop/scripts/CodeSign.sh) will sign and archive the built app in the `build/` folder. If you want to sign the app with your identity you will have adjust some environment variables in that script.
 
 To test sandboxing the app has to be signed. Testing with the debugger enabled can be achieved by signing the app with a final Run script Build Phase. This could look like this:
 
