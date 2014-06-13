@@ -19,6 +19,15 @@ To add a feature to be toggled add a property to the Feature Toggle class. To te
 
 The feature toggle singleton is configured by a property list configuration `Resource/Features.plist`. The name for the feature has to match the property name. KVC is used to set it. There won't be any exceptions thrown if a feature is provided by the config but not a corresponding property found in the class. A warning will be dumped on the console.
 
+Structure of the property list is just a dictionary with the feature's name as a key and BOOL value:
+
+```
+<dict>
+	<key>packages</key>
+	<true/>
+</dict>
+```
+
 Later on new features should be toggled by the userdefaults, which is not yet implemented.
 
 [Feature Toggling](http://martinfowler.com/bliki/FeatureToggle.html)
