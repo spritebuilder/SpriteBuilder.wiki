@@ -1,4 +1,4 @@
-###NOT MERGED YET## [See pull request]https://github.com/spritebuilder/SpriteBuilder/pull/546)
+###NOT MERGED YET## [See pull request](https://github.com/spritebuilder/SpriteBuilder/pull/546)
 
 To integrate unfinished features into the mainline branch develop, you can use the class FeatureToggle. The idea is to hide new features by asking the FeatureToggle instance if the feature is enabled or not. Not every part of the feature code should be guarded by this condition. The idea is to integrate as much code as possible without letting the user use the unfinished product. A good way is to hide UI elements which would show up to let a user use the feature. When a feature is finished and integrated the Feature Toggle has to be removed. The Feature Toggle comes with a shared instance and can be initialized separately if ever needed.
 
