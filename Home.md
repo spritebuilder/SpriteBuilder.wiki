@@ -1,6 +1,6 @@
 ### Developer documentation
 
 * [Code Signing](CodeSigning)
-* [Scripts](Scripts)
+* [Scripts Folder](Scripts)
 * [Publishing](Publishing)
 * [Feature Toggle](FeatureToggle)
