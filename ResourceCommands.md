@@ -33,7 +33,8 @@ Steps to wire the new operation to the context menu
 ```
 [self appendItemToMenuWithClass:[MyNewCommand class] addSeparator:NO action:@selector(myNewCommand:)];
 ```
-    Make sure the selector is the same as in the resource command controller's interface
+    
+__Make sure the selector is the same as in the resource command controller's interface__
     
 Done.
 
