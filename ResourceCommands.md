@@ -1,12 +1,10 @@
-###Not Yet merged into develop, [see branch](https://github.com/NickyWeber/SpriteBuilder/tree/feature/%23501_refactoring_resource_actions)
-
-__INSERT OVERVIEW IMAGE__
-
 Resource commands relate to operations on selected items in the file view, first tab, left panel.
 
 The ResourceCommandController is a convenient way to execute commands selected in the file outlineview (It will ask the outlineview for selected resources). The AppDelegate keeps a configured(dependencies injected) instance of the ResourceCommandController.
 
 The various ResourceCommands can be executed without the ResourceCommandController but the dependencies have to be injected manually. This way you can execute commands on resources without the dependency to the outline view, just set the resources array.
+
+![---](https://raw.githubusercontent.com/spritebuilder/SpriteBuilder/develop/Documentation/DeveloperWiki/ResourceCommandsAndContextMenu.png)
 
 Steps to add a new operation for a resource
 
