@@ -9,7 +9,7 @@ This is a general overview about the internals of the publishing process and som
 	* Whether or not to publish CCB files only
 * Publishing a project is mainly traversing the project tree's resources which is done in the `CCBPublisher`class, The resource type chapter will highlight how the different files and directories are process
 * The last step is to generate some misc files
-	* Create `fileLookup.plist`, to find files for example which are a png file in the project but are exported as jpg
+	* Create `fileLookup.plist`, to find files for example which are a png file in the project but are exported as jpg. This file is generated everytime.
 	* A `spriteFrameFileList.plist` containing a dictionary of smart sprite sheet plist files 	
     * `configCocos2d.plist` keeping track of screen orientation, mode and scale. Will be read and used to set values upon startup of the project
 	
@@ -93,4 +93,5 @@ Will be created as output folder for publishing depending on the project setting
 * To track progress and provide text information on what's being done in a particular operation use the `publishingTaskStatusProgress` instance, it provides methods to "tick"" if an operation has finished and to upadte a status text
 * `PublishingTaskStatusProgress` will pass the progress and status text back to an instance that will conform to the `TaskStatusUpdaterProtocol` (which in fact is the TaskStatusWindow, but don't take it for granted).
 * Setting the taskStatusUpdater on an instance of CCBPublisher is optional, you won't get progress and status text updates if not done. 
+* Since the `filelookup.plist` is generated everytime from scratch make sure that a publishing operation, even skipped(e.g. a resource is up to date and doesn't need publishing), is adding the correct renaming rules. Otherwise the filelookup is overwritten. At the moment it is not possible to cache the `filelookup.plist` to prevent this. The generation of sprite sheets are a special case, where intermediate lookup files are generated to create a valid `filelookup.plist` for skipped smart spritesheet publishing operations. These files are stored in the smart spritesheet folder. The renaming rules are created in preceding image operations which are not invoked if the spritesheet is up to date. The intermediate lookups are used every time the user publishes so the final lookup is always valid. 
 
