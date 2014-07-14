@@ -6,7 +6,7 @@
 
 ## Creating Tests
 
-You can and should put test cases in the `SpriteBuilder Tests` folder. 
+You should put test cases in the `SpriteBuilder Tests` folder. 
 
 ![image](https://raw.githubusercontent.com/spritebuilder/SpriteBuilder/develop/Documentation/DeveloperWiki/getting_started_tests/spritebuilder_project.png)
 
