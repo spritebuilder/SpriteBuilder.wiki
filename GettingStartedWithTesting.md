@@ -1,4 +1,4 @@
-# [THIS PULL REQUEST NEEDS TO BE MERGED BEFORE THIS ARTICLE IS VALID](https://github.com/NickyWeber/SpriteBuilder/tree/feature/%23501_4_migration)
+# [THIS PULL REQUEST NEEDS TO BE MERGED BEFORE THIS ARTICLE IS VALID](https://github.com/spritebuilder/SpriteBuilder/pull/681)
 
 
 # Getting started with (Unit) Testing in SpriteBuilder
