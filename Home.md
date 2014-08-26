@@ -1,4 +1,9 @@
-### Developer documentation
+## Release Notes
+
+* [SpriteBuilder 1.2](SpriteBuilder1.2) 
+
+
+## Developer documentation
 
 * [Code Signing](CodeSigning)
 * [Scripts Folder](Scripts)
