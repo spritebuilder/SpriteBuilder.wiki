@@ -7,6 +7,11 @@ To test sandboxing the app has to be signed. Testing with the debugger enabled c
 ```
 #!/bin/bash
 
+if [ -z "${CODE_SIGN_IDENTITY}" ]; then
+    echo "Not code signing: No code signing identity set"
+    exit 0
+fi
+
 CONTENTSDIR="${BUILT_PRODUCTS_DIR}"/"${CONTENTS_FOLDER_PATH}"
 FRAMEWORKSLOCATION="${BUILT_PRODUCTS_DIR}"/"${FRAMEWORKS_FOLDER_PATH}"
 
