@@ -1,11 +1,9 @@
-Sprite Builder is shipped with binaries and dylibs(cocos2d plugins and 3rd party). [As of Mavericks, those have to be signed as well](http://furbo.org/2013/10/17/code-signing-and-mavericks/)
-
-The provided script [`scripts/CodeSign.sh`](https://github.com/spritebuilder/SpriteBuilder/blob/develop/scripts/CodeSign.sh) will sign and archive the built app in the `build/` folder. If you want to sign the app with your identity you will have adjust some environment variables in that script.
-
-To test sandboxing the app has to be signed. Testing with the debugger enabled can be achieved by signing the app with a final Run script Build Phase. This could look like this:
-
-```
 #!/bin/bash
+
+if [ -z "${CODE_SIGN_IDENTITY}" ]; then
+    echo "Not code signing: No code signing identity set"
+    exit 0
+fi
 
 CONTENTSDIR="${BUILT_PRODUCTS_DIR}"/"${CONTENTS_FOLDER_PATH}"
 FRAMEWORKSLOCATION="${BUILT_PRODUCTS_DIR}"/"${FRAMEWORKS_FOLDER_PATH}"
@@ -26,9 +24,3 @@ for f2 in $PLUGINFILES
 do
 codesign --verbose --force --sign "${CODE_SIGN_IDENTITY}" "$f2"
 done
-```
-
-Links:
-* [How to know your app is running sandboxed](https://developer.apple.com/library/mac/documentation/security/conceptual/AppSandboxDesignGuide/AppSandboxQuickStart/AppSandboxQuickStart.html#//apple_ref/doc/uid/TP40011183-CH2-SW2)
-* [Tutorial by Ray Wenderlich](http://www.raywenderlich.com/2915/ios-code-signing-under-the-hood)
-
