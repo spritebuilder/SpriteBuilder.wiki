@@ -1,3 +1,5 @@
+These are the release notes for SpriteBuilder 1.2.0.
+
 ## Packages
 Implemented enhancement [#501](https://github.com/spritebuilder/SpriteBuilder/issues/501): Support Packages in SpriteBuilder. 
 * Packages give you greater control over how you can share SpriteBuilder content. It allows you to group resources together, and to export or import them as a single unit. This is great if you want to share elements in your game, either between your own projects, or with the SpriteBuilder community.
