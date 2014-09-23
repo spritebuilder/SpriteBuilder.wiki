@@ -18,6 +18,7 @@ Central organ of the packages module is the `CCPackageManager`. It's supposed to
 * __Enable__ in Cocos2d: Include new packages in search path, reload all sprite sheets and filename lookups
 
 [![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
+(Click to enlarge)
 
 ## Getting Started
 
