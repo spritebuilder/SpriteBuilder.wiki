@@ -17,7 +17,7 @@ Central organ of the packages module is the `CCPackageManager`. It's supposed to
 * __Install:__ Copy contents of unzipped archive to the installation folder, usually `/Library/Caches/Packages/<package-identifier>` (See naming convention)
 * __Enable__ in Cocos2d: Include new packages in search path, reload all sprite sheets and filename lookups
 
-![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
+[![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
 
 ## Getting Started
 
