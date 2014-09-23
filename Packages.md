@@ -6,6 +6,9 @@ __There will be an example app and updated Sprite Builder project templates soon
 
 A package is a zipped folder created with Sprite Builder. The general idea is to add content to an app during runtime which is located on a remote host. A package can be used to add any kind of file to an app. A feature is to patch existing assets.
 
+Within an app a package is unique by it's name and resolution. OS is implicitly determined. 
+
+Central organ of the packages module is the `CCPackageManager`. It's supposed to be used and accessed as a singleton. Use the class method `sharedManager` to get hold of it.
 
 ## General Flow of the Package Manager
 
@@ -19,6 +22,8 @@ A package is a zipped folder created with Sprite Builder. The general idea is to
 ## Getting Started
 
 First of all you will need a package to be downloadable on a host. Note down the URL. Let's assume a package archive name: `DLC-iOS-phonehd.zip` (See below for naming conventions). The full URL is `http://foobar.com/packages/DLC-iOS-phonehd.zip`. OS is iOS.
+
+### 1. Add the Package to your app
 
 To make the package available in your app the only the following lines are needed:
 
@@ -38,7 +43,7 @@ To make the package available in your app the only the following lines are neede
 
 __Note:__ The final URL is created as the OS is known.
 
-### Load packages on startup
+### 2. Load packages on startup
 
 If a package is already installed and enabled you will need to load and persist the package data.
 
@@ -63,7 +68,7 @@ A good place to load packages is after cocos2d has been configured, for example 
 
 __Note:__ Calling the loadPacakges method more than once won't do anything.
 
-### Save packages 
+### 3. Save packages 
 
 As of this writing the dev has to take care of calling the method to persist packages. This may change. A recommended way is to persist whenever the app closes or is being terminated. Using the following example should ensure a persisted packages state.
 
@@ -94,6 +99,11 @@ As of this writing the dev has to take care of calling the method to persist pac
 1. Default notification center used to trigger the savePackage method when the app closes or terminates
 2. Wrapper for the savePackages method for notification events
 
+### 4. Progress Feedback
+
+Processing packages is time consuming and therefore done in the background. The `CCPackageManagerDelegate` protocol provides several methods to let you know when a certain step is finished(or failed). For fine grained feedback on downloads and unzipping there are optional delegate methods to give a regular update on progress.
+
+__There are more code exmamples at the end of this article for more use cases__
 
 ## Naming Convention
 
@@ -152,3 +162,63 @@ Patching content is simply using the same asset name as in the main bundle. The 
    > * On iOS 5.0 and later, the system may delete the Caches directory on rare occasions when the system is very low on disk space. This will never occur while an app is running. However, you should be aware that iTunes restore is not necessarily the only condition under which the Caches directory can be erased.
 
 * `/Library/Application Support` might also be a good place to install packages to, the contents of this directory are backed up by iTunes.
+
+## More Use Cases
+
+### Create packages without starting a download
+
+If you're in need to get hold of a `CCPackage` instance before starting any download, you can create that with the initializers found in `CCPackage.h`. Add the package to the package manager by calling `addPackage:`. The package is now registerd in the package manager and will be persisted. You can then start the download with `CCPackageManager`'s `downloadPackage:enableAfterDownload:` method. 
+
+This can be handy if like to write a full fledged UI for package management.
+
+### Disabling (Enabling) a Package
+
+If you just want to disable a package without deleting it permanently from disk use `CCPackageManager`'s `disablePackage:` method. Scenes and sprites will have to reloaded to make changes visible. Same applies to enabling, use `enablePackage:` 
+
+### Download from a custom URL, no baseURL
+
+If packages are in a CDN there may be no baseURL and even a filename might not be available in the URL of a package. There are two ways to get this done:
+
+Use `CCPackage`'s initializer
+
+```
+- (instancetype)initWithName:(NSString *)name
+                  resolution:(NSString *)resolution
+                   remoteURL:(NSURL *)remoteURL;
+```
+
+and provide the full URL aby baseURL set will be ignored for this package. Then add and start downloading with the package manager.
+
+A shortcut approach is to use `CCPackageManager`'s
+
+```
+- (CCPackage *)downloadPackageWithName:(NSString *)name 
+                            resolution:(NSString *)resolution 
+                             remoteURL:(NSURL *)remoteURL 
+                   enableAfterDownload:(BOOL)enableAfterDownload;
+
+```
+to start downloading immediately.
+
+### Pausing and Resuming Downloads
+
+`CCPackageManager` provides several methods to pause and resume single packages as well as all downloads. 
+
+### Unzipping on a custom queue
+
+Set `CCPackageManager`'s property `unzippingQueue`. Default is the global low priority queue. 
+
+### Passwords and Zip Archives
+
+Implement the optional delegate method `passwordForPackageZipFile:` to provide a password for a certain package. 
+
+
+# FAQ
+
+### Q: Why is a download's progress total bytes 0?
+__A:__ A server has to provide the `Content-Length` header to let the download know how big it actually will be. However this does not prevent the download from downloading more if more data is sent. If the response does provide a lenght, then total bytes is 0. Current downloaded bytes is not affected by this.
+
+### Q: Why do Downloads Start Over instead of Resuming
+__A:__ A server has to support [range requests](http://tools.ietf.org/html/rfc7233#page-7). If that is not the case a paused download can only be restarted since the server will always send the full package.
+
+asd
