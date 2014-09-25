@@ -12,13 +12,12 @@ Central organ of the packages module is the `CCPackageManager`. It's supposed to
 
 ## General Flow of the Package Manager
 
-* __Download__ a package from a remote host using http
-* __Unzipping__ after download
-* __Install:__ Copy contents of unzipped archive to the installation folder, usually `/Library/Caches/Packages/<package-identifier>` (See naming convention)
-* __Enable__ in Cocos2d: Include new packages in search path, reload all sprite sheets and filename lookups
+* I . __Download__ a package from a remote host using http
+* II .__Unzipping__ after download
+* III .__Install:__ Copy contents of unzipped archive to the installation folder, usually `/Library/Caches/Packages/<package-identifier>` (See naming convention)
+* IV .__Enable__ in Cocos2d: Include new packages in search path, reload all sprite sheets and filename lookups
 
-[![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
-(Click to enlarge)
+![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
 
 ## Getting Started
 
