@@ -1,3 +1,5 @@
+# This article is outdated, a python script is doing the job now. 
+
 The Sprite Builder repository comes with several script to help build and code sign the app.
 
 [__BuildDistribution.sh__](https://github.com/spritebuilder/SpriteBuilder/blob/develop/scripts/BuildDistribution.sh)
