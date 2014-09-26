@@ -1,3 +1,5 @@
+# This article is outdated to some degree.
+
 ## Publishing - General Outline
 
 This is a general overview about the internals of the publishing process and some of the source code involved.
