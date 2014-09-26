@@ -1,8 +1,4 @@
-# [THIS PULL REQUEST NEEDS TO BE MERGED BEFORE THIS ARTICLE IS VALID](https://github.com/spritebuilder/SpriteBuilder/pull/681)
-
-
 # Getting started with (Unit) Testing in SpriteBuilder
-
 
 ## Creating Tests
 
