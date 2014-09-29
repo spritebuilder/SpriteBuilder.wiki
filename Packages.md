@@ -25,7 +25,7 @@ Central organ of the packages module is the `CCPackageManager`. It's supposed to
 
 First of all you will need a package to be downloadable on a host. Note down the URL. Let's assume a package archive name: `DLC-iOS-phonehd.zip` (See below for naming conventions). The full URL is `http://foobar.com/packages/DLC-iOS-phonehd.zip`. OS is iOS.
 
-### 1. Add the Package to your app
+### 1. Add the Package to your App
 
 To make the package available in your app the only the following lines are needed:
 
@@ -44,61 +44,23 @@ To make the package available in your app the only the following lines are neede
 
 __Note:__ The final URL is created as the OS and resolution is known. The resolution is determined by CCFileUtils' searchResolutionsOrder firs entry which is mapped to a Sprite Builder resolution(phone, phonehd, tablet or tablethd).
 
-### 2. Load packages on startup
+### 2. Loading and Saving Packages
 
-If a package is already installed and enabled you will need to load and persist the package data.
+__Loading__ is done in `[self setupCocos2dWithOptions:cocos2dSetup]`. So you don't have to do anything.
 
-A good place to load packages is after cocos2d has been configured, for example in `application:didFinishLaunchingWithOptions:`
+_Note:_ Calling the loadPackages method more than once won't do anything. If you need a full reset, look at the Use Cases chapter.
 
-```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
-...
-	// 1.
-    [self setupCocos2dWithOptions:cocos2dSetup];
-
-	// 2.
-    [[CCPackageManager sharedManager] loadPackages];
-...
-}
+__Saving__ is done for you in CCAppDelegate's methods:
 
 ```
+- (void)applicationDidEnterBackground:(UIApplication*)application
 
-1. Always set up cocos2d first, this is just the example call of the template project.
-2. The package manager loads the packages from disk(NSUserDefaults), reinstate paused downloads, restarts unfinished unzipping tasks and finally enables packages if they were enabled last time the app ran
+- (void)applicationWillTerminate:(UIApplication *)application
 
-__Note:__ Calling the loadPacakges method more than once won't do anything.
-
-### 3. Save packages 
-
-As of this writing the dev has to take care of calling the method to persist packages. This may change. A recommended way is to persist whenever the app closes or is being terminated. Using the following example should ensure a persisted packages state.
-
+- (void)applicationDidReceiveMemoryWarning:(UIApplication *)application
 ```
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-{
 
-...
-	// 1. 	
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(savePackages)
-                                                 name:UIApplicationDidEnterBackgroundNotification 
-                                               object:nil];
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(savePackages)
-                                                 name:UIApplicationWillTerminateNotification 
-                                               object:nil];
-...                                               
-}
-
-// 2.
-- (void)savePackages
-{
-    [[CCPackageManager sharedManager] savePackages];
-}
-
-```
-1. Default notification center used to trigger the savePackage method when the app closes or terminates
-2. Wrapper for the savePackages method for notification events
+_Note:_ If you implement those methods in your own AppDelegate, don't forget to call `super`!
 
 ### 4. Progress Feedback
 
@@ -205,13 +167,33 @@ to start downloading immediately.
 
 `CCPackageManager` provides several methods to pause and resume single packages as well as all downloads. 
 
-### Unzipping on a custom queue
+### Unzipping on a Custom Queue
 
 Set `CCPackageManager`'s property `unzippingQueue`. Default is the global low priority queue. 
 
 ### Passwords and Zip Archives
 
-Implement the optional delegate method `passwordForPackageZipFile:` to provide a password for a certain package. 
+Implement the optional delegate method `passwordForPackageZipFile:` to provide a password for a certain package. See also FAQ regarding zip and passwords.
+
+### Removing all Packages
+
+Get a hold on all packages, iterate and call CCPackageManager's `deletePackage:` with every pacakge like this:
+
+```
+// 1.
+for (CCPackage *aPackage in [[CCPackageManager sharedManager].allPackages copy])
+{
+    NSError *error;
+    if (![[CCPackageManager sharedManager] deletePackage:aPackage error:&error])
+    {
+    	// 2.
+        NSLog(@"Something went wrong: %@", error);
+    }
+}
+```
+
+1. Use a copy of the array since it will be mutated while deleting packages.
+2. Pass an error object by reference to get more details about a failed delete operation
 
 
 # FAQ
