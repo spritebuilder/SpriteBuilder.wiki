@@ -199,7 +199,7 @@ for (CCPackage *aPackage in [[CCPackageManager sharedManager].allPackages copy])
 # FAQ
 
 ### Q: Why is a download's progress total bytes 0?
-__A:__ A server has to provide the `Content-Length` header to let the download know how big it actually will be. However this does not prevent the download from downloading more if more data is sent. If the response does provide a lenght, then total bytes is 0. Current downloaded bytes is not affected by this.
+__A:__ A server has to provide the `Content-Length|Content-Range` headers to let the download know how big it actually will be. However this does not prevent the download from downloading more if more data is sent. If the response does provide a lenght, then total bytes is 0. Current downloaded bytes is not affected by this.
 
 ### Q: Why do Downloads Start Over instead of Resuming
 __A:__ A server has to support [range requests](http://tools.ietf.org/html/rfc7233#page-7). If that is not the case a paused download can only be restarted since the server will always send the full package.
