@@ -62,7 +62,7 @@ __Saving__ is done for you in CCAppDelegate's methods:
 
 _Note:_ If you implement those methods in your own AppDelegate, don't forget to call `super`!
 
-### 4. Progress Feedback
+### 3. Progress Feedback
 
 Processing packages is time consuming and therefore done in the background. The `CCPackageManagerDelegate` protocol provides several methods to let you know when a certain step is finished(or failed). For fine grained feedback on downloads and unzipping there are optional delegate methods to give a regular update on progress.
 
