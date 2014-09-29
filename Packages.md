@@ -34,7 +34,6 @@ To make the package available in your app the only the following lines are neede
 [CCPackageManager sharedManager].baseURL = [NSURL URLWithString:@"http://foobar.com/packages"];
 // 2.
 [[CCPackageManager sharedManager] downloadPackageWithName:@"DLC"
-                                               resolution:@"phonehd"
 // 3.
                                       enableAfterDownload:YES]
 ```
