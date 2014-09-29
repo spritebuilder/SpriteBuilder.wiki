@@ -66,7 +66,7 @@ _Note:_ If you implement those methods in your own AppDelegate, don't forget to 
 
 Processing packages is time consuming and therefore done in the background. The `CCPackageManagerDelegate` protocol provides several methods to let you know when a certain step is finished(or failed). For fine grained feedback on downloads and unzipping there are optional delegate methods to give a regular update on progress.
 
-__There are more code exmamples at the end of this article for more use cases__
+__There are more code examples at the end of this article for more use cases__
 
 ## Naming Convention
 
