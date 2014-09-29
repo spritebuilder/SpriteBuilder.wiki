@@ -36,11 +36,14 @@ To make the package available in your app the only the following lines are neede
 [[CCPackageManager sharedManager] downloadPackageWithName:@"DLC"
 // 3.
                                       enableAfterDownload:YES]
+// 4.                                      
+[CCPackageManager sharedManager].delegate = aDelegate;                                                                            
 ```
 
 1. Is setting the baseURL to the host, note that the package file name is removed. This is a one time setup, especially helpful if you have several packages ready for download. This method also returns a freshly created `CCPackage` instance if needed.
 2. This schedules a downlod as mentioned in the general flow of the Package Manager
 3. If `enableAfterDownload:` is set to NO the package is installed but not enabled in cocos2d
+4. Provide an instance adopting the `CCPackageManagerDelegate` protocol and implementing the required methods. This will make things alot easier if something goes wrong.
 
 __Note:__ The final URL is created as the OS and resolution is known. The resolution is determined by CCFileUtils' searchResolutionsOrder firs entry which is mapped to a Sprite Builder resolution(phone, phonehd, tablet or tablethd).
 
@@ -65,6 +68,11 @@ _Note:_ If you implement those methods in your own AppDelegate, don't forget to 
 ### 3. Progress Feedback
 
 Processing packages is time consuming and therefore done in the background. The `CCPackageManagerDelegate` protocol provides several methods to let you know when a certain step is finished(or failed). For fine grained feedback on downloads and unzipping there are optional delegate methods to give a regular update on progress.
+
+### 4. Using a package
+
+After `packageInstallationFinished:`is called on your package manager'S delegate instance it should be ready. You can access your assets as usual: Create sprites, load sounds and scenes etc using the corresponding classes.
+
 
 __There are more code examples at the end of this article for more use cases__
 
@@ -201,11 +209,14 @@ for (CCPackage *aPackage in [[CCPackageManager sharedManager].allPackages copy])
 ### Q: Why is a download's progress total bytes 0?
 __A:__ A server has to provide the `Content-Length|Content-Range` headers to let the download know how big it actually will be. However this does not prevent the download from downloading more if more data is sent. If the response does provide a lenght, then total bytes is 0. Current downloaded bytes is not affected by this.
 
-### Q: Why do Downloads Start Over instead of Resuming
+### Q: Why do downloads start over instead of resuming?
 __A:__ A server has to support [range requests](http://tools.ietf.org/html/rfc7233#page-7). If that is not the case a paused download can only be restarted since the server will always send the full package.
 
-### Q: Why did my Password Protected Package get installed although I provided no password?
+### Q: Why did my password protected package get installed although I provided no password?
 __A:__ This is tricky: The SSZipArchive module and the underlying unzip.c do not test if the archive is password protected. The table of contents of a zip file can ALWAYS be read so SSZipArchive will actually create folders and files with 0 bytes or some meaninigless bytes. There is no workaround except putting alot of work into the unzip module, which we can't at the moment. Test properly. You can always add a textfile to your package and read the contents. If the contents of that file compares to something you hardcode unzipping was successful.
 
-### Q: I added alot of Packages and my App is becoming slow.
+### Q: Why is my app becoming slow after I added alot of packages?
 __A:__ CCFileUtils is the bottlenet. Although it caches filelookups it will still search recursively in all search paths(Packages and Main Resources) for a non cached asset. At the moment there is only advice: Is the package containing additional content, then enable it only when needed. CCFileUtils may get some love in the future to become more performant.
+
+### Q: Why is packageDownloadProgress | packageUnzippingProgress not called?
+__A:__ This might happen if your connection was quite fast and/or your package is not large. As long as the corresponding finished method is called everything should be fine. If you are updating a progress bar or other user interface elements it is good measure to update one last time in the finish methods with "100%" completeness.
