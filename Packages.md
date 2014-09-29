@@ -42,7 +42,7 @@ To make the package available in your app the only the following lines are neede
 2. This schedules a downlod as mentioned in the general flow of the Package Manager
 3. If `enableAfterDownload:` is set to NO the package is installed but not enabled in cocos2d
 
-__Note:__ The final URL is created as the OS is known.
+__Note:__ The final URL is created as the OS and resolution is known. The resolution is determined by CCFileUtils' searchResolutionsOrder firs entry which is mapped to a Sprite Builder resolution(phone, phonehd, tablet or tablethd).
 
 ### 2. Load packages on startup
 
