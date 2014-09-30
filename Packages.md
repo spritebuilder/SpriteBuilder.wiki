@@ -1,5 +1,16 @@
 # Packages
 
+__Table of Contents__
+
+* [Getting Started](#gettingstarted)
+* [Naming Convention](#namingconvention)
+* [Anatomy of a Package](#anatomyofapackage)
+* [Patching Content](#patchingcontent)
+* [General Notes](#notes)
+* [More Use Cases](#moreusecases)
+* [Troubleshooting](#troubleshooting)
+* [FAQ](#faq)
+
 __Packages are work in progress.__ Please report [Sprite Builder](http://www.spritebuilder.com/) bugs and feature requests to [Sprite Builder's github page](https://github.com/Sprite Builder/Sprite Builder/). Cocos2d bugs and feature requests to [Cocos2d's github home](https://github.com/cocos2d/cocos2d-swift). If you need help using packages the [Sprite Builder forum](http://forum.Sprite Builder.com/) or [Cocos2d forum](http://forum.cocos2d-swift.org/) are good places to start. We are looking forward to getting your feedback.
 
 __There will be an example app and updated Sprite Builder project templates soon.__
@@ -21,9 +32,10 @@ Central organ of the packages module is the `CCPackageManager`. It's supposed to
 
 [![Package Manager Flow](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)](https://raw.githubusercontent.com/NickyWeber/SBAndCocos2dDocumentationAssets/master/SpriteBuilder/Packages/Packages_flow.png)
 
+<a name="gettingstarted"></a>
 ## Getting Started
 
-First of all you will need a package to be downloadable on a host. Note down the URL. Let's assume a package archive name: `DLC-iOS-phonehd.zip` (See below for naming conventions). The full URL is `http://foobar.com/packages/DLC-iOS-phonehd.zip`. OS is iOS.
+First of all you will need a package to be downloadable on a host. Note down the URL. Let's assume a package archive name: `DLC-iOS-phonehd.zip` (See below for naming conventions). The full URL is `http://foobar.com/packages/DLC-iOS-phonehd.zip`. OS is iOS and the device is an iPhone 4+ as the resolution will be derived from the device. See chapter Use Cases for more details about resolutions.
 
 ### 1. Add the Package to your App
 
@@ -74,8 +86,7 @@ Processing packages is time consuming and therefore done in the background. The 
 After `packageInstallationFinished:`is called on your package manager'S delegate instance it should be ready. You can access your assets as usual: Create sprites, load sounds and scenes etc using the corresponding classes.
 
 
-__There are more code examples at the end of this article for more use cases__
-
+<a name="namingconvention"></a>
 ## Naming Convention
 
 The `<package identifier>` should follow the naming convention
@@ -88,6 +99,7 @@ The `<package identifier>` should follow the naming convention
 A zipped package is named `<name>-<os>-<resolution>.zip`
 
 
+<a name="anatomyofapackage"></a>
 ## Anatomy of a Package
 
 A zipped package should contain only one folder with the naming convention of the package identifier. That folder is the __package folder__. That folder can contain anything you'd like to integrate in your app. Usually the content will similarly structured like the Published folder created by Sprite Builder. That means there should be a `spriteFrameFileList.plist` file located at the top level within the package folder if you want to include sprite sheets in your package. 
@@ -115,12 +127,15 @@ DLC-iOS-phonehd.zip
 
 __Packages created with Sprite Builder meet all these requirements.__
 
+<a name="patchingcontent"></a>
 ## Patching content
 
 Patching content is simply using the same asset name as in the main bundle. The ordering of Cocos2d search paths is important. Usually the package manager will make packages take precedence over the main published resources folder. See also notes below regarding taking effect of patched scenes/sprites.
 
 
-## Notes
+<a name="notes"></a>
+## General Notes
+
 * It is __not__ recommended to install more than one resolution of a package on a device. This can lead to unwanted search path ordering and wrong assets being loaded.
 
 * After installing and enabling a package patched assets won't take effect in present scenes residing in memory. You will have to reload those scenes/assets. 
@@ -134,7 +149,21 @@ Patching content is simply using the same asset name as in the main bundle. The 
 
 * `/Library/Application Support` might also be a good place to install packages to, the contents of this directory are backed up by iTunes.
 
-## More Use Cases
+
+<a name="moreusecases"></a>
+# More Use Cases
+
+### Configuring the shared instance of CCPackageManager
+
+If you need to configure the package manager the right place to do this is before cocos2d is set up. Example:
+
+```
+[CCPackageManager sharedManager].resumeDownload = NO;
+// More configuration code
+
+[self setupCocos2dWithOptions:cocos2dSetup];`
+```
+
 
 ### Create packages without starting a download
 
@@ -171,6 +200,65 @@ A shortcut approach is to use `CCPackageManager`'s
 ```
 to start downloading immediately.
 
+### Custom requests / Special needs for auth
+
+If you need to get a hold of the request object to add special headers or payload just implement the `CCPackageManagerDelegate`'s method 
+
+`- (void)request:(NSMutableURLRequest *)request ofPackage:(CCPackage *)package;`
+
+You can do whatever you need to make the download possible. Note that the `Range` header will be set after this method returns in case of a resumed download. To turn off resuming of downloads set `CCPackageManager`'s property `resumeDownloads` to `NO`.
+
+### Default resolution and how to change it
+
+If you don't specify the resolution to download or to create an instance of a `CCPackage` class it will be derived from the device cocos2d is running on. More precisely the `CCFileUtils`'s  `searchResolutionsOrder` property is first setup depending on the device and then a Sprite Builder resolution(phone, phonehd, tablet or tablethd) is mapped depending on the first mappable entry. If there is nothing out of the ordinary in that array then every entry can be mapped and it is safe to say the first one is used. The mapping is as follows:
+
+```
+CCFileUtilsSuffixiPhone5HD
+CCFileUtilsSuffixiPhone5
+CCFileUtilsSuffixiPhoneHD
+CCFileUtilsSuffixDefault
+    -> phonehd
+
+CCFileUtilsSuffixiPhone
+    -> phone
+
+CCFileUtilsSuffixiPadHD
+CCFileUtilsSuffixMacHD
+    -> tablethd
+
+CCFileUtilsSuffixMac
+CCFileUtilsSuffixiPad
+    -> tablet 
+```
+
+So if you are in need of a different default resolution you can change the `searchResolutionsOrder`array. However this has an impact on resolving searches for an asset. The easiest way would be to use the following methods without reconfiguring cocos2d:
+
+__CCPackage:__
+
+```
+- (instancetype)initWithName:(NSString *)name
+                  resolution:(NSString *)resolution
+                   remoteURL:(NSURL *)remoteURL;                                     
+```
+
+__CCPackageManager:__
+
+```
+- (CCPackage *)downloadPackageWithName:(NSString *)name 
+                            resolution:(NSString *)resolution 
+                   enableAfterDownload:(BOOL)enableAfterDownload;
+                   
+// or                   
+                   
+- (CCPackage *)downloadPackageWithName:(NSString *)name
+                            resolution:(NSString *)resolution
+                             remoteURL:(NSURL *)remoteURL
+                   enableAfterDownload:(BOOL)enableAfterDownload;                   
+```
+
+__Just make sure the that your package's resolution is within the `searchResolutionsOrder`, otherwise the assets may not be found.__
+
+
 ### Pausing and Resuming Downloads
 
 `CCPackageManager` provides several methods to pause and resume single packages as well as all downloads. 
@@ -204,13 +292,86 @@ for (CCPackage *aPackage in [[CCPackageManager sharedManager].allPackages copy])
 2. Pass an error object by reference to get more details about a failed delete operation
 
 
+<a name="troubleshooting"></a>
+# Troubleshooting
+
+Although installing packages should be as simple as possible there are some things that can go wrong. First of all check the different `CCPackageManagerDelegate` methods and the error objects:
+
+```
+- (void)packageDownloadFailed:(CCPackage *)package error:(NSError *)error;
+
+- (void)packageUnzippingFailed:(CCPackage *)package error:(NSError *)error;
+
+- (void)packageInstallationFailed:(CCPackage *)package error:(NSError *)error;
+```
+
+Make sure to enable cocos2d debug logging by defining COCOS2D_DEBUG=2 for example in your project's preprocessor macros.
+
+If that doesn't give you the right clue, follow these steps:
+
+__Download Issues__
+
+* Try to download the package manually. Helpful tools:
+	* Command line: [wget](http://www.gnu.org/software/wget/manual/wget.html), [examples](http://www.editcorp.com/personal/lars_appel/wget/v1/wget_7.html)
+	* Command line: [curl](http://curl.haxx.se/docs/manpage.html), [nice intro](http://osxdaily.com/2014/02/13/download-with-curl/)
+	* Firefox plugin [HttpRequester](https://addons.mozilla.org/En-us/firefox/addon/httprequester/)
+	* Chrome plugin [Advanced REST client](https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo)
+	* Safari plugin [Cocoa Rest Client](http://mmattozzi.github.io/cocoa-rest-client/)
+* Do you need some special authentication to access the package? Try manually first then have a look at the use cases for __Custom Requests__.
+
+__Unzipping Issues__
+
+* Was your package archived with zip? Verify on the command line to unzip it with: 
+
+``` 
+$ unzip yourpackage.zip
+```
+
+* Does your package need a password? First try manually as in the example above and check if your client actually contains the right password (typo, spelling). Try copy paste the password. Have a look at the Q&A about zip archives and passwords.
+
+__Installation Issues__
+
+* Make sure the the package is actually enabled by making sure the status is `CCPackageStatusInstalledEnable`.
+* Ensure your package actually works under normal conditions:
+	* Check the layout of the package, refer to chapter "Anatomy of a Package"
+	* Publish the package with Main Package instead of Zip in Sprite Builder and see if you can access assets. This won't make use of the packages module as this is published to the already set searchPath in cocos2d, so no further work needed here.
+	* If the above work undo the publish to Main Package. Add the unzipped package as a referenced(blue) resource folder to your bundle to fake the whole downloading and unzipping process and make use of the CCPackageCocos2dEnabler:
+	
+```
+// 1.
+CCPackage *aPackage = [[CCPackage alloc] initWithName:@"packagename"
+                                           resolution:@"resolution"
+                                                   os:@"os"
+                                            remoteURL:[NSURL URLWithString:@"http://doesnotmatter"]];
+
+// 2.
+NSString *pathToPackage = [[[NSBundle mainBundle] bundlePath] stringByAppendingPathComponent:@"Resources/PackageToTest"];
+// 3.
+[aPackage setValue:[NSURL fileURLWithPath:pathToPackage] forKey:NSStringFromSelector(@selector(installURL))];
+// 4.
+CCPackageCocos2dEnabler *enabler = [[CCPackageCocos2dEnabler alloc] init];
+[enabler enablePackages:@[aPackage]];
+
+// 5.
+...
+```
+__This is only meant for debugging purposes!__
+
+1. The enabler only works with packages, set the values, all the values must be set but don't need to be something valid
+2. Get the path to the package added to the bundle
+3. Set some internal value usually the installer will set with KVC
+4. Get an instance of the enabler and enable the package
+5. Access something from the bundle and see if gets loaded
+
+
+<a name="faq"></a>
 # FAQ
 
 ### Q: Why is a download's progress total bytes 0?
 __A:__ A server has to provide the `Content-Length|Content-Range` headers to let the download know how big it actually will be. However this does not prevent the download from downloading more if more data is sent. If the response does provide a lenght, then total bytes is 0. Current downloaded bytes is not affected by this.
 
 ### Q: Why do downloads start over instead of resuming?
-__A:__ A server has to support [range requests](http://tools.ietf.org/html/rfc7233#page-7). If that is not the case a paused download can only be restarted since the server will always send the full package.
+__A:__ A server has to support [range requests](http://tools.ietf.org/html/rfc7233#page-7). If that is not the case a paused download can only be restarted since the server will always send the full package. Also check the `CCPackageManager`'s `resumeDownloads` property.
 
 ### Q: Why did my password protected package get installed although I provided no password?
 __A:__ This is tricky: The SSZipArchive module and the underlying unzip.c do not test if the archive is password protected. The table of contents of a zip file can ALWAYS be read so SSZipArchive will actually create folders and files with 0 bytes or some meaninigless bytes. There is no workaround except putting alot of work into the unzip module, which we can't at the moment. Test properly. You can always add a textfile to your package and read the contents. If the contents of that file compares to something you hardcode unzipping was successful.
