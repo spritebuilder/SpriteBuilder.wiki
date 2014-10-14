@@ -35,5 +35,6 @@ done
 
 Links:
 * [How to know your app is running sandboxed](https://developer.apple.com/library/mac/documentation/security/conceptual/AppSandboxDesignGuide/AppSandboxQuickStart/AppSandboxQuickStart.html#//apple_ref/doc/uid/TP40011183-CH2-SW2)
+* [Checking Code Signing and Sandboxing Status in Code by Ole Begemann](http://oleb.net/blog/2012/02/checking-code-signing-and-sandboxing-status-in-code/)
 * [Tutorial by Ray Wenderlich](http://www.raywenderlich.com/2915/ios-code-signing-under-the-hood)
 
