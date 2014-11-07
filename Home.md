@@ -1,5 +1,6 @@
 ## Release Notes
 
+* [SpriteBuilder-1.3.0-Beta](SpriteBuilder-1.3.0-Beta) 
 * [SpriteBuilder 1.2.0](SpriteBuilder-1.2.0) 
 * [SpriteBuilder 1.2.1](SpriteBuilder-1.2.1)
 
