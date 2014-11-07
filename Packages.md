@@ -15,7 +15,7 @@ __Packages are work in progress.__ Please report [Sprite Builder](http://www.spr
 
 __There will be an example app and updated Sprite Builder project templates soon.__
 
-A package is a zipped folder created with Sprite Builder. The general idea is to add content to an app during runtime which is located on a remote host. A package can be used to add any kind of file to an app. A feature is to patch existing assets.
+A package is a zipped folder created with Sprite Builder. The general idea is to add content to an app during runtime which is located on a remote host. A package can be used to add any kind of file to an app. Another nice feature is to patch existing assets, like add higher quality assets to an app that has been shipped with small sized assets to stay below the threshold to download from a mobile connection. 
 
 Within an app a package is unique by it's name and resolution. OS is implicitly determined. 
 
